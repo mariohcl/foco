@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="es" data-theme="juguete">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Acerca de · Foco</title>
+  <meta name="description" content="Qué es Foco, qué datos guarda y quién lo hizo.">
+  <meta name="theme-color" content="#686de0">
+  <script>
+    try {
+      var t = localStorage.getItem('foco-theme');
+      if (['juguete', 'neon', 'pixel', 'tecno'].indexOf(t) > -1) document.documentElement.dataset.theme = t;
+    } catch (e) {}
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;700&family=Press+Start+2P&family=Rubik:wght@400;500;700;800&family=Sora:wght@400;600;700&family=VT323&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header class="top">
+    <a href="index.html" class="logo">Foco<span>36</span></a>
+    <div class="top-actions">
+      <button type="button" class="theme-btn" id="theme-btn">
+        <span class="swatch" aria-hidden="true"></span>
+        <span><span class="back-long">Diseño: </span><b id="theme-name">Juguete</b></span>
+      </button>
+      <a href="index.html" class="back">←<span class="back-long"> Volver a</span> jugar</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="intro">
+      <h1>Acerca de Foco</h1>
+      <p>Un juego chico para entrenar la vista y la concentración.</p>
+    </div>
+
+    <div class="card text">
+      <h2>Qué es</h2>
+      <p>Foco es un juego de búsqueda visual: aparecen números desordenados y tienes que tocarlos en orden, del 1 al último, antes de que se acabe el tiempo.</p>
+      <p>Tiene tres niveles. Lo que cambia entre uno y otro es la cantidad de números, el tiempo, qué tan distintos se ven los números entre sí y si los que ya encontraste quedan marcados.</p>
+      <p>Los resultados son solo estadísticas de tu partida. No miden tu atención ni ninguna capacidad, es un juego.</p>
+
+      <h2>Privacidad</h2>
+      <p>Foco no tiene cuentas, no pide datos personales, no usa cookies ni herramientas de analítica.</p>
+      <p>Lo único que se guarda está en <b>tu navegador</b> (localStorage) y no se envía a ningún lado:</p>
+      <ul>
+        <li>Tu mejor marca de cada nivel.</li>
+        <li>El diseño que elegiste.</li>
+      </ul>
+      <p>Las fuentes se cargan desde Google Fonts, así que tu navegador se conecta a los servidores de Google para descargarlas. Puedes leer cómo tratan esos datos en la <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">política de privacidad de Google</a>.</p>
+
+      <div class="erase">
+        <p class="erase-txt">¿Quieres empezar de cero? Esto borra tus récords y el diseño guardado en este navegador.</p>
+        <button type="button" class="btn btn-small" id="erase">Borrar mis datos</button>
+        <p id="erase-msg" aria-live="polite"></p>
+      </div>
+
+      <h2>Créditos</h2>
+      <ul>
+        <li>Colores del diseño Juguete: <a href="https://flatuicolors.com/palette/au" target="_blank" rel="noopener">Aussie Palette</a> de Flat UI Colors.</li>
+        <li>Colores del diseño Pixel: paleta Sweetie 16.</li>
+        <li>Fuentes: Rubik, Sora, Press Start 2P, VT323 y Chakra Petch, desde Google Fonts.</li>
+      </ul>
+    </div>
+
+    <a class="credit" href="https://nodopixel.cl" target="_blank" rel="noopener">
+      <small>Diseñado y desarrollado por</small>
+      <strong>NodoPixel</strong>
+      <span>Primero entendemos. Después, cada pixel.</span>
+    </a>
+  </main>
+
+  <footer class="foot">
+    <p><a href="index.html">Jugar</a> · Diseñado por <a href="https://nodopixel.cl" target="_blank" rel="noopener">NodoPixel</a></p>
+  </footer>
+
+  <script src="js/theme.js"></script>
+  <script>
+    document.querySelector('#erase').addEventListener('click', function () {
+      try {
+        localStorage.removeItem('foco-records');
+        localStorage.removeItem('foco-theme');
+        document.querySelector('#erase-msg').textContent = 'Listo, se borraron tus récords y el diseño guardado.';
+      } catch (e) {
+        document.querySelector('#erase-msg').textContent = 'Este navegador no tiene nada guardado.';
+      }
+    });
+  </script>
+</body>
+</html>

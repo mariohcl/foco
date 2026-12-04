@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="es" data-theme="juguete">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Foco · encuentra los números</title>
+  <meta name="description" content="Un juego simple: encuentra los números en orden antes de que se acabe el tiempo.">
+  <meta name="theme-color" content="#686de0">
+  <script>
+    try {
+      var t = localStorage.getItem('foco-theme');
+      if (['juguete', 'neon', 'pixel', 'tecno'].indexOf(t) > -1) document.documentElement.dataset.theme = t;
+    } catch (e) {}
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;700&family=Press+Start+2P&family=Rubik:wght@400;500;700;800&family=Sora:wght@400;600;700&family=VT323&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header class="top">
+    <a href="/" class="logo">Foco<span>36</span></a>
+    <div class="top-actions">
+      <button type="button" class="theme-btn" id="theme-btn">
+        <span class="swatch" aria-hidden="true"></span>
+        <span><span class="back-long">Diseño: </span><b id="theme-name">Juguete</b></span>
+      </button>
+      <a href="/" class="back">←<span class="back-long"> Volver al</span> inicio</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="intro">
+      <h1>Encuentra los números en orden</h1>
+      <p>Del 1 al último, antes de que se acabe el tiempo. Elige un nivel y dale.</p>
+    </div>
+
+    <div class="card">
+      <div class="levels" role="group" aria-label="Nivel">
+        <button type="button" class="level" data-level="facil" aria-pressed="true">Fácil</button>
+        <button type="button" class="level" data-level="normal" aria-pressed="false">Normal</button>
+        <button type="button" class="level" data-level="dificil" aria-pressed="false">Difícil</button>
+      </div>
+      <p class="level-info" id="level-info"></p>
+
+      <div class="hud" id="hud">
+        <div class="box target"><small>Busca el</small><strong id="target">–</strong></div>
+        <div class="box"><small>Tiempo</small><strong id="time">40,0 s</strong></div>
+        <div class="box"><small>Llevas</small><strong id="progress">0/16</strong></div>
+      </div>
+      <div class="bar" id="bar"><div id="bar-fill"></div></div>
+      <p class="warn" id="warn">⚠ ¡Quedan 10 segundos!</p>
+
+      <div class="board" id="board">
+        <div class="screen start-screen" id="start-screen">
+          <button type="button" class="btn" id="start">Comenzar</button>
+          <p class="best" id="best"></p>
+        </div>
+
+        <div class="screen count-screen" id="count-screen" hidden>
+          <span id="count">3</span>
+        </div>
+
+        <div class="grid" id="grid" aria-label="Números" hidden></div>
+
+        <div class="screen results" id="results" hidden>
+          <h2 id="res-title" tabindex="-1">Resultados</h2>
+          <p class="badge" id="new-best" hidden>★ ¡Nueva mejor marca!</p>
+          <dl class="stats">
+            <div><dt>Encontrados</dt><dd id="r-found"></dd></div>
+            <div><dt>Completado</dt><dd id="r-pct"></dd></div>
+            <div><dt>Clics incorrectos</dt><dd id="r-errors"></dd></div>
+            <div><dt>Tiempo empleado</dt><dd id="r-time"></dd></div>
+            <div><dt>Tiempo medio entre aciertos</dt><dd id="r-avg"></dd></div>
+            <div><dt>El que más te costó</dt><dd id="r-slow"></dd></div>
+          </dl>
+          <button type="button" class="btn" id="again">Volver a jugar</button>
+        </div>
+      </div>
+
+      <button type="button" class="link-btn" id="restart" hidden>Reiniciar con otra grilla</button>
+    </div>
+
+    <details class="help">
+      <summary>¿Cómo se juega?</summary>
+      <ul>
+        <li>Toca los números en orden: 1, 2, 3… hasta el último.</li>
+        <li>Un clic incorrecto se cuenta como error, pero no te quita tiempo.</li>
+        <li>En Fácil los números encontrados quedan marcados. En Normal y Difícil, no.</li>
+        <li>El reloj sigue corriendo aunque cambies de pestaña.</li>
+        <li>Tu mejor marca de cada nivel se guarda en este navegador.</li>
+      </ul>
+    </details>
+  </main>
+
+  <footer class="foot">
+    <p><a href="about.html">Acerca de Foco</a> · Diseñado por <a href="https://nodopixel.cl" target="_blank" rel="noopener">NodoPixel</a></p>
+  </footer>
+
+  <p class="sr-only" id="live" aria-live="polite"></p>
+
+  <script src="js/theme.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>
